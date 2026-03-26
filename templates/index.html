@@ -1,0 +1,273 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disaster Type Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Disaster Prediction</h1>
+        <form method="POST">
+            <label>Country:</label>
+<select name="Country" required>
+<option value="Afghanistan">Afghanistan - 0</option>
+<option value="Albania">Albania - 1</option>
+<option value="Algeria">Algeria - 2</option>
+<option value="American Samoa">American Samoa - 3</option>
+<option value="Angola">Angola - 4</option>
+<option value="Anguilla">Anguilla - 5</option>
+<option value="Antigua and Barbuda">Antigua and Barbuda - 6</option>
+<option value="Argentina">Argentina - 7</option>
+<option value="Armenia">Armenia - 8</option>
+<option value="Australia">Australia - 9</option>
+<option value="Austria">Austria - 10</option>
+<option value="Azerbaijan">Azerbaijan - 11</option>
+<option value="Bahamas">Bahamas - 12</option>
+<option value="Bangladesh">Bangladesh - 13</option>
+<option value="Barbados">Barbados - 14</option>
+<option value="Belarus">Belarus - 15</option>
+<option value="Belgium">Belgium - 16</option>
+<option value="Belize">Belize - 17</option>
+<option value="Benin">Benin - 18</option>
+<option value="Bermuda">Bermuda - 19</option>
+<option value="Bhutan">Bhutan - 20</option>
+<option value="Bolivia (Plurinational State of)">Bolivia (Plurinational State of) - 21</option>
+<option value="Bosnia and Herzegovina">Bosnia and Herzegovina - 22</option>
+<option value="Botswana">Botswana - 23</option>
+<option value="Brazil">Brazil - 24</option>
+<option value="British Virgin Islands">British Virgin Islands - 25</option>
+<option value="Bulgaria">Bulgaria - 26</option>
+<option value="Burkina Faso">Burkina Faso - 27</option>
+<option value="Burundi">Burundi - 28</option>
+<option value="Cabo Verde">Cabo Verde - 29</option>
+<option value="Cambodia">Cambodia - 30</option>
+<option value="Cameroon">Cameroon - 31</option>
+<option value="Canada">Canada - 32</option>
+<option value="Canary Islands">Canary Islands - 33</option>
+<option value="Cayman Islands">Cayman Islands - 34</option>
+<option value="Central African Republic">Central African Republic - 35</option>
+<option value="Chad">Chad - 36</option>
+<option value="Chile">Chile - 37</option>
+<option value="China">China - 38</option>
+<option value="China, Hong Kong Special Administrative Region">China, Hong Kong Special Administrative Region - 39</option>
+<option value="China, Macao Special Administrative Region">China, Macao Special Administrative Region - 40</option>
+<option value="Colombia">Colombia - 41</option>
+<option value="Comoros">Comoros - 42</option>
+<option value="Congo">Congo - 43</option>
+<option value="Cook Islands">Cook Islands - 44</option>
+<option value="Costa Rica">Costa Rica - 45</option>
+<option value="Croatia">Croatia - 46</option>
+<option value="Cuba">Cuba - 47</option>
+<option value="Cyprus">Cyprus - 48</option>
+<option value="Czechia">Czechia - 49</option>
+<option value="Côte dIvoire">Côte dIvoire - 50</option>
+<option value="Democratic People's Republic of Korea">Democratic People's Republic of Korea - 51</option>
+<option value="Democratic Republic of the Congo">Democratic Republic of the Congo - 52</option>
+<option value="Denmark">Denmark - 53</option>
+<option value="Djibouti">Djibouti - 54</option>
+<option value="Dominica">Dominica - 55</option>
+<option value="Dominican Republic">Dominican Republic - 56</option>
+<option value="Ecuador">Ecuador - 57</option>
+<option value="Egypt">Egypt - 58</option>
+<option value="El Salvador">El Salvador - 59</option>
+<option value="Eritrea">Eritrea - 60</option>
+<option value="Estonia">Estonia - 61</option>
+<option value="Eswatini">Eswatini - 62</option>
+<option value="Ethiopia">Ethiopia - 63</option>
+<option value="Fiji">Fiji - 64</option>
+<option value="Finland">Finland - 65</option>
+<option value="France">France - 66</option>
+<option value="French Guiana">French Guiana - 67</option>
+<option value="French Polynesia">French Polynesia - 68</option>
+<option value="Gabon">Gabon - 69</option>
+<option value="Gambia">Gambia - 70</option>
+<option value="Georgia">Georgia - 71</option>
+<option value="Germany">Germany - 72</option>
+<option value="Ghana">Ghana - 73</option>
+<option value="Greece">Greece - 74</option>
+<option value="Grenada">Grenada - 75</option>
+<option value="Guadeloupe">Guadeloupe - 76</option>
+<option value="Guam">Guam - 77</option>
+<option value="Guatemala">Guatemala - 78</option>
+<option value="Guinea">Guinea - 79</option>
+<option value="Guinea-Bissau">Guinea-Bissau - 80</option>
+<option value="Guyana">Guyana - 81</option>
+<option value="Haiti">Haiti - 82</option>
+<option value="Honduras">Honduras - 83</option>
+<option value="Hungary">Hungary - 84</option>
+<option value="Iceland">Iceland - 85</option>
+<option value="India">India - 86</option>
+<option value="Indonesia">Indonesia - 87</option>
+<option value="Iran (Islamic Republic of)">Iran (Islamic Republic of) - 88</option>
+<option value="Iraq">Iraq - 89</option>
+<option value="Ireland">Ireland - 90</option>
+<option value="Isle of Man">Isle of Man - 91</option>
+<option value="Israel">Israel - 92</option>
+<option value="Italy">Italy - 93</option>
+<option value="Jamaica">Jamaica - 94</option>
+<option value="Japan">Japan - 95</option>
+<option value="Jordan">Jordan - 96</option>
+<option value="Kazakhstan">Kazakhstan - 97</option>
+<option value="Kenya">Kenya - 98</option>
+<option value="Kiribati">Kiribati - 99</option>
+<option value="Kuwait">Kuwait - 100</option>
+<option value="Kyrgyzstan">Kyrgyzstan - 101</option>
+<option value="Lao People's Democratic Republic">Lao People's Democratic Republic - 102</option>
+<option value="Latvia">Latvia - 103</option>
+<option value="Lebanon">Lebanon - 104</option>
+<option value="Lesotho">Lesotho - 105</option>
+<option value="Liberia">Liberia - 106</option>
+<option value="Libya">Libya - 107</option>
+<option value="Lithuania">Lithuania - 108</option>
+<option value="Luxembourg">Luxembourg - 109</option>
+<option value="Madagascar">Madagascar - 110</option>
+<option value="Malawi">Malawi - 111</option>
+<option value="Malaysia">Malaysia - 112</option>
+<option value="Maldives">Maldives - 113</option>
+<option value="Mali">Mali - 114</option>
+<option value="Marshall Islands">Marshall Islands - 115</option>
+<option value="Martinique">Martinique - 116</option>
+<option value="Mauritania">Mauritania - 117</option>
+<option value="Mauritius">Mauritius - 118</option>
+<option value="Mexico">Mexico - 119</option>
+<option value="Micronesia (Federated States of)">Micronesia (Federated States of) - 120</option>
+<option value="Mongolia">Mongolia - 121</option>
+<option value="Montenegro">Montenegro - 122</option>
+<option value="Morocco">Morocco - 123</option>
+<option value="Mozambique">Mozambique - 124</option>
+<option value="Myanmar">Myanmar - 125</option>
+<option value="Namibia">Namibia - 126</option>
+<option value="Nepal">Nepal - 127</option>
+<option value="Netherlands (Kingdom of the)">Netherlands (Kingdom of the) - 128</option>
+<option value="New Caledonia">New Caledonia - 129</option>
+<option value="New Zealand">New Zealand - 130</option>
+<option value="Nicaragua">Nicaragua - 131</option>
+<option value="Niger">Niger - 132</option>
+<option value="Nigeria">Nigeria - 133</option>
+<option value="Niue">Niue - 134</option>
+<option value="North Macedonia">North Macedonia - 135</option>
+<option value="Northern Mariana Islands">Northern Mariana Islands - 136</option>
+<option value="Norway">Norway - 137</option>
+<option value="Oman">Oman - 138</option>
+<option value="Pakistan">Pakistan - 139</option>
+<option value="Palau">Palau - 140</option>
+<option value="Panama">Panama - 141</option>
+<option value="Papua New Guinea">Papua New Guinea - 142</option>
+<option value="Paraguay">Paraguay - 143</option>
+<option value="Peru">Peru - 144</option>
+<option value="Philippines">Philippines - 145</option>
+<option value="Poland">Poland - 146</option>
+<option value="Portugal">Portugal - 147</option>
+<option value="Puerto Rico">Puerto Rico - 148</option>
+<option value="Qatar">Qatar - 149</option>
+<option value="Republic of Korea">Republic of Korea - 150</option>
+<option value="Republic of Moldova">Republic of Moldova - 151</option>
+<option value="Romania">Romania - 152</option>
+<option value="Russian Federation">Russian Federation - 153</option>
+<option value="Rwanda">Rwanda - 154</option>
+<option value="Réunion">Réunion - 155</option>
+<option value="Saint Barthélemy">Saint Barthélemy - 156</option>
+<option value="Saint Helena">Saint Helena - 157</option>
+<option value="Saint Kitts and Nevis">Saint Kitts and Nevis - 158</option>
+<option value="Saint Lucia">Saint Lucia - 159</option>
+<option value="Saint Martin (French Part)">Saint Martin (French Part) - 160</option>
+<option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines - 161</option>
+<option value="Samoa">Samoa - 162</option>
+<option value="Sao Tome and Principe">Sao Tome and Principe - 163</option>
+<option value="Saudi Arabia">Saudi Arabia - 164</option>
+<option value="Senegal">Senegal - 165</option>
+<option value="Serbia">Serbia - 166</option>
+<option value="Serbia Montenegro">Serbia Montenegro - 167</option>
+<option value="Seychelles">Seychelles - 168</option>
+<option value="Sierra Leone">Sierra Leone - 169</option>
+<option value="Sint Maarten (Dutch part)">Sint Maarten (Dutch part) - 170</option>
+<option value="Slovakia">Slovakia - 171</option>
+<option value="Slovenia">Slovenia - 172</option>
+<option value="Solomon Islands">Solomon Islands - 173</option>
+<option value="Somalia">Somalia - 174</option>
+<option value="South Africa">South Africa - 175</option>
+<option value="South Sudan">South Sudan - 176</option>
+<option value="Spain">Spain - 177</option>
+<option value="Sri Lanka">Sri Lanka - 178</option>
+<option value="State of Palestine">State of Palestine - 179</option>
+<option value="Sudan">Sudan - 180</option>
+<option value="Suriname">Suriname - 181</option>
+<option value="Sweden">Sweden - 182</option>
+<option value="Switzerland">Switzerland - 183</option>
+<option value="Syrian Arab Republic">Syrian Arab Republic - 184</option>
+<option value="Taiwan (Province of China)">Taiwan (Province of China) - 185</option>
+<option value="Tajikistan">Tajikistan - 186</option>
+<option value="Thailand">Thailand - 187</option>
+<option value="Timor-Leste">Timor-Leste - 188</option>
+<option value="Togo">Togo - 189</option>
+<option value="Tokelau">Tokelau - 190</option>
+<option value="Tonga">Tonga - 191</option>
+<option value="Trinidad and Tobago">Trinidad and Tobago - 192</option>
+<option value="Tunisia">Tunisia - 193</option>
+<option value="Turkmenistan">Turkmenistan - 194</option>
+<option value="Turks and Caicos Islands">Turks and Caicos Islands - 195</option>
+<option value="Tuvalu">Tuvalu - 196</option>
+<option value="Türkiye">Türkiye - 197</option>
+<option value="Uganda">Uganda - 198</option>
+<option value="Ukraine">Ukraine - 199</option>
+<option value="United Arab Emirates">United Arab Emirates - 200</option>
+<option value="United Kingdom of Great Britain and Northern Ireland">United Kingdom of Great Britain and Northern Ireland - 201</option>
+<option value="United Republic of Tanzania">United Republic of Tanzania - 202</option>
+<option value="United States Virgin Islands">United States Virgin Islands - 203</option>
+<option value="United States of America">United States of America - 204</option>
+<option value="Uruguay">Uruguay - 205</option>
+<option value="Uzbekistan">Uzbekistan - 206</option>
+<option value="Vanuatu">Vanuatu - 207</option>
+<option value="Venezuela (Bolivarian Republic of)">Venezuela (Bolivarian Republic of) - 208</option>
+<option value="Viet Nam">Viet Nam - 209</option>
+<option value="Wallis and Futuna Islands">Wallis and Futuna Islands - 210</option>
+<option value="Yemen">Yemen - 211</option>
+<option value="Zambia">Zambia - 212</option>
+<option value="Zimbabwe">Zimbabwe - 213</option>
+</select>
+
+            <label>Start Year:</label>
+            <input type="number" name="StartYear" placeholder="2024" required>
+
+            <label>End Year:</label>
+            <input type="number" name="EndYear" placeholder="2024" required>
+
+            <label>Total Deaths:</label>
+            <input type="number" name="TotalDeaths" step="any" placeholder="e.g., 100">
+
+            <label>No. Injured:</label>
+            <input type="number" name="NoInjured" step="any" placeholder="e.g., 500">
+
+            <label>No. Affected:</label>
+            <input type="number" name="NoAffected" step="any" placeholder="e.g., 30000">
+
+            <label>Total Affected:</label>
+            <input type="number" name="TotalAffected" step="any" placeholder="e.g., 30500">
+
+            <label>Total Damage ('000 US$):</label>
+            <input type="number" name="TotalDamage" step="any" placeholder="e.g., 10000">
+
+            <label>Latitude:</label>
+            <input type="number" name="Latitude" step="any" placeholder="e.g., 23.685">
+
+            <label>Longitude:</label>
+            <input type="number" name="Longitude" step="any" placeholder="e.g., 90.3563">
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h2>🧾 Predicted Disaster Type: {{ prediction }}</h2>
+            </div>
+        {% endif %}
+
+        <div class="auth-links">
+            <a href="/login">Login</a> | <a href="/signup">Sign Up</a>
+        </div>
+    </div>
+</body>
+</html>

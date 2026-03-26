@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Disaster Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth_style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <span class="brand-icon">🌍</span>
+                <span>Disaster Prediction</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('predict') }}" class="nav-link">Predictions</a>
+                <a href="{{ url_for('profile') }}" class="nav-link active">Profile</a>
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-wrapper">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <h1>My Profile</h1>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <button type="button" class="close-alert" onclick="this.parentElement.style.display='none';">&times;</button>
+                                <strong>{{ message }}</strong>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="profile-info">
+                    <div class="info-section">
+                        <h3>Account Information</h3>
+                        <div class="info-group">
+                            <label>Username</label>
+                            <p class="info-value">{{ user.username }}</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Email</label>
+                            <p class="info-value">{{ user.email }}</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Member Since</label>
+                            <p class="info-value">{{ user.created_at.strftime('%B %d, %Y') }}</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Prediction</a>
+                            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

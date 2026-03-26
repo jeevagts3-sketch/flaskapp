@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Disaster Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth_style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <!-- Left side - Branding -->
+                <div class="auth-branding">
+                    <div class="brand-icon">🌍</div>
+                    <h1>Disaster Prediction</h1>
+                    <!-- <p>Predict and manage disasters with AI</p> -->
+                    <div class="features">
+                        <div class="feature">Advanced ML Models</div>
+                        <!-- <div class="feature">✓ Real-time Predictions</div> -->
+                        <!-- <div class="feature">✓ Global Coverage</div> -->
+                    </div>
+                </div>
+
+                <!-- Right side - Form -->
+                <div class="auth-form-container">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Join our disaster management system</p>
+                    </div>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">
+                                    <button type="button" class="close-alert" onclick="this.parentElement.style.display='none';">&times;</button>
+                                    <strong>{{ message }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" class="auth-form">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input 
+                                    type="text" 
+                                    id="username" 
+                                    name="username" 
+                                    placeholder="Choose a username"
+                                    required
+                                    class="form-input"
+                                    minlength="3"
+                                >
+                            </div>
+                            <small class="hint">At least 3 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="your@email.com"
+                                    required
+                                    class="form-input"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Create a strong password"
+                                    required
+                                    class="form-input"
+                                    minlength="6"
+                                >
+                            </div>
+                            <small class="hint">At least 6 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">✓</span>
+                                <input 
+                                    type="password" 
+                                    id="confirm_password" 
+                                    name="confirm_password" 
+                                    placeholder="Confirm your password"
+                                    required
+                                    class="form-input"
+                                    minlength="6"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="terms-check">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the Terms and Conditions</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? 
+                            <a href="{{ url_for('login') }}" class="auth-link">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Info -->
+            <div class="security-info">
+                <div class="info-item">
+                    <span class="info-icon">🔐</span>
+                    <span>Secure SSL Connection</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🛡️</span>
+                    <span>Data Protection</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+                    <span>Privacy Guaranteed</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

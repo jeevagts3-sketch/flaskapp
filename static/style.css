@@ -1,0 +1,254 @@
+/* ========== Body & General Styles ========== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* ========== Container Styles ========== */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    padding-bottom: 40px;
+}
+
+.container h1 {
+    color: #fff;
+    text-align: center;
+    font-size: 32px;
+    margin: 0;
+    padding: 30px 20px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px 20px 0 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ========== Form Styling ========== */
+form {
+    padding: 30px;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+form label:first-child {
+    margin-top: 0;
+}
+
+form input,
+form select {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: #f0f2ff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+form input::placeholder {
+    color: #999;
+}
+
+form select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* ========== Button Styling ========== */
+button {
+    display: block;
+    width: 100%;
+    margin: 30px 0 0 0;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ========== Prediction Result Styling ========== */
+.prediction-result {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.prediction-result h3 {
+    color: #1a1a2e;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.prediction-result p {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.prediction-type {
+    font-size: 28px;
+    font-weight: 700;
+    color: #667eea;
+    margin: 15px 0;
+    text-transform: uppercase;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        border-radius: 15px;
+    }
+
+    .container h1 {
+        font-size: 24px;
+        padding: 20px 15px 15px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    form label {
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    form input,
+    form select {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .prediction-result {
+        padding: 20px;
+        border-left-width: 4px;
+    }
+
+    .prediction-result h3 {
+        font-size: 16px;
+    }
+
+    .prediction-result p {
+        font-size: 14px;
+    }
+
+    .prediction-type {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 10px auto;
+        border-radius: 12px;
+        padding-bottom: 20px;
+    }
+
+    .container h1 {
+        font-size: 20px;
+        padding: 15px 10px 10px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    form label {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    form input,
+    form select {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    button {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    .prediction-result {
+        padding: 15px;
+    }
+
+    .prediction-type {
+        font-size: 20px;
+    }
+}
